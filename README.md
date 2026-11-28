@@ -33,6 +33,7 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/index.css` | Imports Tailwind and the tokens, and adds the shadcn roles that aren't in Figma yet |
 | `src/components/ui/button.tsx` | The Button component |
 | `src/components/ui/input.tsx` | The Input and InputField components |
+| `src/components/ui/checkbox.tsx` | The Checkbox component |
 | `src/App.tsx`, `src/showcase/` | The showcase page you see at the live demo, one file per component |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -86,11 +87,36 @@ import { User } from "lucide-react"
 
 All other `<input>` attributes (`placeholder`, `value`, `onChange`, `type`, …) work as usual. The browser handles the focus states (`Focus`, `Error_focus`, `Warning_focus`, `Success_focus`) and the `Filled` property: the placeholder shows until someone types. `status="error"` also sets `aria-invalid` for screen readers.
 
+### Checkbox
+
+Coded from the Figma component **Svitzer check box**. It's a native `<input type="checkbox">`, so forms, keyboard and screen readers work as usual.
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+
+<Checkbox label="Send me shift reminders" defaultChecked />
+<Checkbox size="md" tone="warning" label="Overtime" message="Needs a manager's approval" />
+<Checkbox category="on-watch" label="On Watch" defaultChecked />
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `size` | `sm` (16px box) · `md` (20px box) | `sm` | `Size` |
+| `tone` | `default` · `warning` · `destructive` | `default` | `Variant` = Primary / Warning / destructive |
+| `category` | `on-watch` · `off-watch` · `agency` · `ring-fence` · `fts` · `ppt` · `permanent` · `casual` · `leave` · `temporary` · `annually` | none | `category` (with `tone="default"` only) |
+| `checked` / `defaultChecked` | boolean | `false` | `State` = Checked / Unchecked |
+| `indeterminate` | boolean | `false` | `State=Indeterminate` |
+| `disabled` | boolean | `false` | `State` = Disabled Unchecked / Disabled Checked |
+| `label` · `subText` | text | none | `Label` · `Sub text` |
+| `message` | text, gets a warning or error icon with `tone="warning"` / `"destructive"` | none | `message` + `warning message` |
+
+The browser handles the hover and focus states (`Hover`, `Focus`, `Checked Focus` in Figma).
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
 2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--accent`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx` as is. The Checkbox also needs the two composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
 
 ## Notes
 

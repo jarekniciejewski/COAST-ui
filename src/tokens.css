@@ -1,18 +1,23 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" and "Theme" variable collections, as of 27.11.2026.
+ * Source: the "Primitives" (72) and "Theme" (65) variable collections, as of 28.11.2026.
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
- *   2. :root          → Primitives (other values) + Theme (shadcn roles aliasing the primitives)
- *   3. @theme inline  → maps the roles to Tailwind classes (bg-primary, border-ring, …)
+ *   2. :root          → Primitives (other values) + Theme (roles aliasing the primitives)
+ *   3. @theme inline  → maps the shadcn roles to Tailwind classes (bg-primary, border-ring, …)
  *
- * Variable names = the "code syntax" of the Figma variables (Dev Mode shows the same names).
+ * Variable names follow the Figma variable path: "color/navy/900" → --color-navy-900,
+ * "checkbox/primary-foreground" → --checkbox-primary-foreground.
+ * Two Primitives are renamed here because their CSS name would clash with a shadcn role
+ * (see the notes next to them).
  */
 
 /* ── 1. Primitives: colors ─────────────────────────────────────────────── */
 @theme static {
   --color-white: #ffffff;
+  --color-black-a5: #0000000d;
+  --color-chart-5: #c494fa;
 
   --color-zinc-100: #f4f4f5;
   --color-zinc-100-a10: #f4f4f51a;
@@ -41,7 +46,29 @@
 
   --color-sand-300: #c4bbba;
 
-  --color-black-a5: #0000000d;
+  /* Figma "color/muted-foreground" and "color/primary-foreground". Renamed so they don't clash
+     with the shadcn roles --color-muted-foreground / --color-primary-foreground (section 3). */
+  --color-primitive-muted-foreground: #39424c;
+  --color-primitive-primary-foreground: #faf9f1;
+
+  /* Shift-slot categories (checkbox backgrounds) */
+  --color-shift-slot-on-watch-bg: #ecfccb;
+  --color-shift-slot-off-watch-bg: #f1f5f9;
+  --color-shift-slot-ct-agency-bg: #fef2f2;
+  --color-shift-slot-ct-ring-fence-bg: #fff7ed;
+  --color-shift-slot-ct-fts-bg: #fef9c3;
+  --color-shift-slot-ct-ppt-bg: #dcfce7;
+  --color-shift-slot-ct-permanent-bg: #cffafe;
+  --color-shift-slot-ct-casual-bg: #dbeafe;
+  --color-shift-slot-ct-leave-bg: #ede9fe;
+  --color-shift-slot-ct-temporary-bg: #fae8ff;
+  --color-shift-slot-ct-annually-bg: #fdf2f8;
+
+  /* Shadow colors */
+  --color-shadow-xs-color: #00000003; /* 1% */
+  --color-shadow-accent: #00000033; /* 20% */
+  --color-shadow-destructive: #e0343433; /* 20% */
+  --color-shadow-warning: #d9770633; /* 20% */
 }
 
 :root {
@@ -52,6 +79,7 @@
   --opacity-90: 0.9;
   --opacity-100: 1;
 
+  --space-0: 0px;
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
@@ -60,36 +88,42 @@
   --space-24: 24px;
 
   --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-12: 12px;
   --border-width-1: 1px;
   --ring-width-3: 3px;
 
   --font-family-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-weight-regular: 400; /* Figma: "Regular" */
   --font-weight-medium: 500; /* Figma: "Medium" */
-  --font-weight-bold: 700;   /* Figma: "Bold" */
-  --font-size-12: 0.75rem;   /* 12px */
-  --font-size-14: 0.875rem;  /* 14px */
-  --line-height-16: 1rem;    /* 16px */
+  --font-weight-bold: 700; /* Figma: "Bold" */
+  --font-weight-regular-numeric: 400;
+  --font-weight-medium-numeric: 500;
+  --font-size-12: 0.75rem; /* 12px */
+  --font-size-14: 0.875rem; /* 14px */
+  --line-height-16: 1rem; /* 16px */
   --line-height-20: 1.25rem; /* 20px */
 
-  /* ── 2b. Theme: shadcn roles (Light mode) ────────────────────────────── */
+  --shadow-value-negative-1: -1px;
+  --shadow-value-0: 0px;
+  --shadow-value-1: 1px;
+  --shadow-value-2: 2px;
+  --shadow-value-3: 3px;
+  --shadow-value-4: 4px;
+
+  /* ── 2b. Theme: roles (Light mode) ───────────────────────────────────── */
   --radius: var(--radius-2);
+  --font-family-default: var(--font-family-sans);
 
   --background: var(--color-white);
   --foreground: var(--color-navy-900);
-
-  /* Form fields (Input) */
-  --field-foreground: var(--color-ink-950);
-  --input: var(--color-sand-300);
-  --muted: var(--color-ink-50);
-  --muted-foreground: var(--color-ink-700);
-  --shadow-xs: var(--color-black-a5);
 
   --primary: var(--color-navy-900);
   --primary-foreground: var(--color-white);
 
   --accent: var(--color-zinc-100-a20);
   --accent-subtle: var(--color-zinc-100-a10);
+  --opacity-secondary-10: var(--color-zinc-100-a10);
 
   --border: var(--color-navy-900);
   --border-hover: var(--color-navy-600);
@@ -108,9 +142,66 @@
   --warning: var(--color-amber-600);
   --warning-foreground: var(--color-white);
   --warning-ring: var(--color-amber-600-a60);
+
+  /* Form fields (Input) */
+  --field-foreground: var(--color-ink-950);
+  --input: var(--color-sand-300);
+  --muted: var(--color-ink-50);
+  --muted-foreground: var(--color-ink-700);
+  --shadow-xs: var(--color-black-a5);
+
+  /* Checkbox */
+  --checkbox-primary-foreground: var(--color-primitive-primary-foreground);
+  --checkbox-muted-foreground: var(--color-primitive-muted-foreground);
+  --checkbox-shadow-xs: var(--color-shadow-xs-color);
+
+  /* Shift-slot categories */
+  --chart-5: var(--color-chart-5);
+  --shift-slot-on-watch-bg: var(--color-shift-slot-on-watch-bg);
+  --shift-slot-off-watch-bg: var(--color-shift-slot-off-watch-bg);
+  --shift-slot-ct-agency-bg: var(--color-shift-slot-ct-agency-bg);
+  --shift-slot-ct-ring-fence-bg: var(--color-shift-slot-ct-ring-fence-bg);
+  --shift-slot-ct-fts-bg: var(--color-shift-slot-ct-fts-bg);
+  --shift-slot-ct-ppt-bg: var(--color-shift-slot-ct-ppt-bg);
+  --shift-slot-ct-permanent-bg: var(--color-shift-slot-ct-permanent-bg);
+  --shift-slot-ct-casual-bg: var(--color-shift-slot-ct-casual-bg);
+  --shift-slot-ct-leave-bg: var(--color-shift-slot-ct-leave-bg);
+  --shift-slot-ct-temporary-bg: var(--color-shift-slot-ct-temporary-bg);
+  --shift-slot-ct-annually-bg: var(--color-shift-slot-ct-annually-bg);
+
+  /* Shadows: colors */
+  --shadow-accent: var(--color-shadow-accent);
+  --shadow-destructive: var(--color-shadow-destructive);
+  --shadow-warning: var(--color-shadow-warning);
+
+  /* Shadows: geometry (Figma "shadow/xs", "shadow/sm/1|2", "shadow/md/1|2") */
+  --shadow-xs-offset-x: var(--shadow-value-0);
+  --shadow-xs-offset-y: var(--shadow-value-1);
+  --shadow-xs-blur-radius: var(--shadow-value-3);
+  --shadow-xs-spread-radius: var(--shadow-value-0);
+
+  --shadow-sm-1-offset-x: var(--shadow-value-0);
+  --shadow-sm-1-offset-y: var(--shadow-value-1);
+  --shadow-sm-1-blur-radius: var(--shadow-value-3);
+  --shadow-sm-1-spread-radius: var(--shadow-value-0);
+  --shadow-sm-2-offset-x: var(--shadow-value-0);
+  --shadow-sm-2-offset-y: var(--shadow-value-1);
+  --shadow-sm-2-blur-radius: var(--shadow-value-2);
+  --shadow-sm-2-spread-radius: var(--shadow-value-negative-1);
+
+  --shadow-md-1-offset-x: var(--shadow-value-0);
+  --shadow-md-1-offset-y: var(--shadow-value-1);
+  --shadow-md-1-blur-radius: var(--shadow-value-3);
+  --shadow-md-1-spread-radius: var(--shadow-value-0);
+  --shadow-md-2-offset-x: var(--shadow-value-0);
+  --shadow-md-2-offset-y: var(--shadow-value-2);
+  --shadow-md-2-blur-radius: var(--shadow-value-4);
+  --shadow-md-2-spread-radius: var(--shadow-value-negative-1);
 }
 
-/* ── 3. Roles → Tailwind classes ───────────────────────────────────────── */
+/* ── 3. shadcn roles → Tailwind classes ────────────────────────────────── */
+/* Roles that share their name with a Primitive (shift-slot-*, chart-5) are used
+   in components as bg-(--shift-slot-…) instead, so they have no mapping here. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -137,10 +228,10 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-warning-ring: var(--warning-ring);
 
-  /* The design uses a single radius (2px), so rounded-sm/md/lg are the same */
+  /* The design uses a 2px radius for fields and buttons, so rounded-sm/md/lg are the same */
   --radius-sm: var(--radius);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
 
-  --font-sans: var(--font-family-sans);
+  --font-sans: var(--font-family-default);
 }

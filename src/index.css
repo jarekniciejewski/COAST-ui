@@ -16,6 +16,15 @@
   --secondary: var(--color-zinc-100);
   --secondary-foreground: var(--foreground);
   --accent-foreground: var(--foreground);
+
+  /* Composed shadows, built only from the Figma shadow tokens */
+  --checkbox-shadow: var(--shadow-xs-offset-x) var(--shadow-xs-offset-y) var(--shadow-xs-blur-radius)
+    var(--shadow-xs-spread-radius) var(--checkbox-shadow-xs);
+  --focus-shadow-sm:
+    var(--shadow-sm-1-offset-x) var(--shadow-sm-1-offset-y) var(--shadow-sm-1-blur-radius)
+      var(--shadow-sm-1-spread-radius) var(--shadow-accent),
+    var(--shadow-sm-2-offset-x) var(--shadow-sm-2-offset-y) var(--shadow-sm-2-blur-radius)
+      var(--shadow-sm-2-spread-radius) var(--shadow-accent);
 }
 
 @theme inline {
