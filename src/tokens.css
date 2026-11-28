@@ -1,6 +1,6 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" (72) and "Theme" (65) variable collections, as of 28.11.2026.
+ * Source: the "Primitives" (71) and "Theme" (65) variable collections, as of 28.11.2026.
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
@@ -9,8 +9,6 @@
  *
  * Variable names follow the Figma variable path: "color/navy/900" → --color-navy-900,
  * "checkbox/primary-foreground" → --checkbox-primary-foreground.
- * Two Primitives are renamed here because their CSS name would clash with a shadcn role
- * (see the notes next to them).
  */
 
 /* ── 1. Primitives: colors ─────────────────────────────────────────────── */
@@ -46,10 +44,7 @@
 
   --color-sand-300: #c4bbba;
 
-  /* Figma "color/muted-foreground" and "color/primary-foreground". Renamed so they don't clash
-     with the shadcn roles --color-muted-foreground / --color-primary-foreground (section 3). */
-  --color-primitive-muted-foreground: #39424c;
-  --color-primitive-primary-foreground: #faf9f1;
+  --color-cream-50: #faf9f1;
 
   /* Shift-slot categories (checkbox backgrounds) */
   --color-shift-slot-on-watch-bg: #ecfccb;
@@ -151,8 +146,8 @@
   --shadow-xs: var(--color-black-a5);
 
   /* Checkbox */
-  --checkbox-primary-foreground: var(--color-primitive-primary-foreground);
-  --checkbox-muted-foreground: var(--color-primitive-muted-foreground);
+  --checkbox-primary-foreground: var(--color-cream-50);
+  --checkbox-muted-foreground: var(--color-ink-700);
   --checkbox-shadow-xs: var(--color-shadow-xs-color);
 
   /* Shift-slot categories */
