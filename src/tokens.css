@@ -1,6 +1,6 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" (71) and "Theme" (65) variable collections, as of 28.11.2026.
+ * Source: the "Primitives" (69) and "Theme" (63) variable collections, as of 28.11.2026.
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
@@ -62,8 +62,6 @@
   /* Shadow colors */
   --color-shadow-xs-color: #00000003; /* 1% */
   --color-shadow-accent: #00000033; /* 20% */
-  --color-shadow-destructive: #e0343433; /* 20% */
-  --color-shadow-warning: #d9770633; /* 20% */
 }
 
 :root {
@@ -164,10 +162,8 @@
   --shift-slot-ct-temporary-bg: var(--color-shift-slot-ct-temporary-bg);
   --shift-slot-ct-annually-bg: var(--color-shift-slot-ct-annually-bg);
 
-  /* Shadows: colors */
+  /* Shadows: color */
   --shadow-accent: var(--color-shadow-accent);
-  --shadow-destructive: var(--color-shadow-destructive);
-  --shadow-warning: var(--color-shadow-warning);
 
   /* Shadows: geometry (Figma "shadow/xs", "shadow/sm/1|2", "shadow/md/1|2") */
   --shadow-xs-offset-x: var(--shadow-value-0);

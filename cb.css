@@ -51,8 +51,6 @@
     --color-shift-slot-ct-annually-bg: #fdf2f8;
     --color-shadow-xs-color: #00000003;
     --color-shadow-accent: #00000033;
-    --color-shadow-destructive: #e0343433;
-    --color-shadow-warning: #d9770633;
   }
 }
 @layer base {
@@ -546,8 +544,6 @@
   --shift-slot-ct-temporary-bg: var(--color-shift-slot-ct-temporary-bg);
   --shift-slot-ct-annually-bg: var(--color-shift-slot-ct-annually-bg);
   --shadow-accent: var(--color-shadow-accent);
-  --shadow-destructive: var(--color-shadow-destructive);
-  --shadow-warning: var(--color-shadow-warning);
   --shadow-xs-offset-x: var(--shadow-value-0);
   --shadow-xs-offset-y: var(--shadow-value-1);
   --shadow-xs-blur-radius: var(--shadow-value-3);
