@@ -34,6 +34,7 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/button.tsx` | The Button component |
 | `src/components/ui/input.tsx` | The Input and InputField components |
 | `src/components/ui/checkbox.tsx` | The Checkbox component |
+| `src/components/ui/radio.tsx` | The Radio and RadioGroup components |
 | `src/App.tsx`, `src/showcase/` | The showcase page you see at the live demo, one file per component |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -112,11 +113,37 @@ import { Checkbox } from "@/components/ui/checkbox"
 
 The browser handles the hover and focus states (`Hover`, `Focus`, `Checked Focus` in Figma).
 
+### Radio
+
+Coded from the Figma component **Svitzer radio button**. It's a native `<input type="radio">`: give the radios in a group the same `name`, and the browser handles arrow keys, forms and screen readers. `RadioGroup` wraps them so screen readers announce them as one question.
+
+```tsx
+import { Radio, RadioGroup } from "@/components/ui/radio"
+
+<RadioGroup aria-label="Shift">
+  <Radio name="shift" value="day" label="Day shift" subText="06:00 – 18:00" defaultChecked />
+  <Radio name="shift" value="night" label="Night shift" subText="18:00 – 06:00" />
+  <Radio name="shift" value="standby" tone="warning" label="Standby" message="Needs a manager's approval" />
+</RadioGroup>
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `size` | `sm` (16px circle) · `md` (20px circle) | `sm` | `size` |
+| `tone` | `default` · `warning` · `destructive` | `default` | `status` |
+| `checked` / `defaultChecked` | boolean | `false` | `checked` |
+| `disabled` | boolean | `false` | `disabled` (`state` = Inactive / Inactive Pressed) |
+| `label` · `subText` | text | none | `label` · `sublabel` |
+| `message` | text, gets a warning or error icon with `tone="warning"` / `"destructive"` | none | warning row (`Bottom Left label`) |
+| `orientation` | `vertical` · `horizontal` | `vertical` | `RadioGroup` only |
+
+The browser handles the hover, focus and pressed states (`state` = Hover, Focus, Pressed in Figma).
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
 2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--accent`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx` as is. The Checkbox also needs the two composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx` and `src/components/ui/radio.tsx` as is. The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
 
 ## Notes
 

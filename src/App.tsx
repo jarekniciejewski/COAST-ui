@@ -1,11 +1,13 @@
 import { ButtonShowcase } from "@/showcase/ButtonShowcase"
 import { CheckboxShowcase } from "@/showcase/CheckboxShowcase"
 import { InputShowcase } from "@/showcase/InputShowcase"
+import { RadioShowcase } from "@/showcase/RadioShowcase"
 
 const COMPONENTS = [
   ["button", "Button"],
   ["input", "Input"],
   ["checkbox", "Checkbox"],
+  ["radio", "Radio"],
 ] as const
 
 export default function App() {
@@ -42,6 +44,8 @@ export default function App() {
       <InputShowcase />
       <hr className="border-zinc-200" />
       <CheckboxShowcase />
+      <hr className="border-zinc-200" />
+      <RadioShowcase />
       <hr className="border-zinc-200" />
 
       <section className="flex flex-col gap-4" aria-labelledby="run-locally">
