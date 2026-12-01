@@ -11,6 +11,9 @@
  *          (:hover, :active, :focus-visible, disabled attribute)
  *   Left Icon / Right Icon + icon swap              → leftIcon / rightIcon
  *   label                                           → children
+ *
+ * The label turns bold while pressed (state=active). A hidden bold copy of the label
+ * reserves that width up front, so the button doesn't grow or shift on click.
  */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -106,7 +109,15 @@ function Button({
       {...props}
     >
       {leftIcon}
-      {children}
+      {children != null && children !== false && (
+        <span className="inline-grid justify-items-center">
+          <span className="col-start-1 row-start-1">{children}</span>
+          {/* Same label in bold, invisible: keeps the width fixed when the label turns bold on press */}
+          <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-bold select-none">
+            {children}
+          </span>
+        </span>
+      )}
       {rightIcon}
     </button>
   )
