@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Star } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
+import { DotBadge } from "@/components/ui/dot-badge"
 import { Checks, Choice, ComponentSection, MappingTable, Playground, SubSection, TextSetting } from "./shared"
 
 const VARIANTS = ["primary", "warning", "destructive", "canceled", "success"] as const
@@ -203,6 +204,23 @@ export function BadgeShowcase() {
       </SubSection>
       <SubSection id="badge-variants" title="All variants" note="Every style in every size. The closable column hovers and focuses for real.">
         <BadgeMatrix />
+      </SubSection>
+      <SubSection
+        id="dot-badge"
+        title="Dot badge"
+        note="From the Figma component “Dot Badge”: an 8px dot in the style colour, with an optional label. On its own it marks something new, like the red dot on the Tasklist bell."
+      >
+        <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5">
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            {(["primary", "secondary", "info", "success", "warning", "destructive"] as const).map((v) => (
+              <DotBadge key={v} variant={v}>
+                {v[0].toUpperCase() + v.slice(1)}
+              </DotBadge>
+            ))}
+          </div>
+          <pre className="overflow-x-auto font-mono text-[13px] text-zinc-600">{`<DotBadge variant="success">Available</DotBadge>
+<DotBadge variant="destructive" />  // a dot on its own`}</pre>
+        </div>
       </SubSection>
       <SubSection id="badge-mapping" title="From Figma to code">
         <MappingTable rows={MAPPING} />
