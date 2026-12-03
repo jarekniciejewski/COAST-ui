@@ -1,7 +1,8 @@
 import { useState } from "react"
-import { ChevronRight, Plus } from "lucide-react"
+import { CalendarDays, ChevronRight, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { IconButton } from "@/components/ui/icon-button"
 import { Checks, Choice, ComponentSection, MappingTable, Playground, SubSection, TextSetting } from "./shared"
 
 const VARIANTS = ["primary", "secondary", "tertiary"] as const
@@ -123,6 +124,49 @@ function ButtonMatrix() {
   )
 }
 
+function IconButtonMatrix() {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-zinc-200">
+      <table className="w-full min-w-[560px] border-collapse text-left">
+        <thead className="bg-zinc-50 font-mono text-[11px] tracking-wide text-zinc-500 uppercase">
+          <tr>
+            {["style · tone", "sm", "lg", "sm · disabled", "lg · disabled"].map((h) => (
+              <th key={h} scope="col" className="px-4 py-3 font-medium">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {VARIANTS.flatMap((variant) =>
+            TONES.map((tone, i) => (
+              <tr key={`${variant}-${tone}`} className={i === 0 ? "border-t border-zinc-300" : "border-t border-zinc-100"}>
+                <th scope="row" className="px-4 py-3 font-mono text-xs font-normal whitespace-nowrap text-zinc-500">
+                  {variant} · {tone}
+                </th>
+                {(
+                  [
+                    ["sm", false],
+                    ["lg", false],
+                    ["sm", true],
+                    ["lg", true],
+                  ] as const
+                ).map(([size, disabled]) => (
+                  <td key={`${size}-${disabled}`} className="px-4 py-3">
+                    <IconButton variant={variant} tone={tone} size={size} disabled={disabled} aria-label="Open calendar">
+                      <CalendarDays />
+                    </IconButton>
+                  </td>
+                ))}
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function ButtonShowcase() {
   return (
     <ComponentSection
@@ -146,6 +190,13 @@ export function ButtonShowcase() {
         note="The same grid as the Figma component set, light theme. Hover, pressed and focus are live states here, not separate frames."
       >
         <ButtonMatrix />
+      </SubSection>
+      <SubSection
+        id="icon-button"
+        title="Icon Button"
+        note={`The square, icon-only version from the Figma component “Icon Button”: same styles, tones, sizes and states as Button. Use <IconButton aria-label="…"> with one 16px icon inside.`}
+      >
+        <IconButtonMatrix />
       </SubSection>
       <SubSection id="button-mapping" title="From Figma to code">
         <MappingTable rows={MAPPING} />

@@ -35,6 +35,9 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/input.tsx` | The Input and InputField components |
 | `src/components/ui/checkbox.tsx` | The Checkbox component |
 | `src/components/ui/radio.tsx` | The Radio and RadioGroup components |
+| `src/components/ui/icon-button.tsx` | The IconButton component (icon-only Button) |
+| `src/components/ui/calendar.tsx` | The Calendar component, plus `formatDate` and `parseDate` |
+| `src/components/ui/date-picker.tsx` | The DatePicker component (date field + Calendar) |
 | `src/App.tsx`, `src/showcase/` | The showcase page you see at the live demo, one file per component |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -61,6 +64,27 @@ import { Plus } from "lucide-react"
 | `leftIcon` / `rightIcon` | any 16px icon | none | `Left Icon` / `Right Icon` |
 
 The browser handles the hover, pressed and focus states (`state=hover`, `active` and `focus` in Figma) on its own.
+
+### Icon Button
+
+Coded from the Figma component **Icon Button**: the square, icon-only version of Button, with the same styles, tones, sizes and states. There's no visible text, so `aria-label` is required.
+
+```tsx
+import { IconButton } from "@/components/ui/icon-button"
+import { ChevronLeft } from "lucide-react"
+
+<IconButton variant="secondary" aria-label="Previous month">
+  <ChevronLeft />
+</IconButton>
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `variant` · `tone` | same as Button | `primary` · `default` | `style` |
+| `size` | `sm` (32 × 32) · `lg` (40 × 40) | `sm` | `size` |
+| `disabled` | boolean | `false` | `state=disable` |
+| `aria-label` | text, required | none | none |
+| children | one 16px icon | none | `Icon` (instance swap) |
 
 ### Input
 
@@ -139,15 +163,62 @@ import { Radio, RadioGroup } from "@/components/ui/radio"
 
 The browser handles the hover, focus and pressed states (`state` = Hover, Focus, Pressed in Figma).
 
+### Date picker
+
+Coded from the Figma components **Svitzer_date_picker** (the calendar) and **Switzer_date_picker_elements** (the date field). `DatePicker` is the field that opens the calendar; `Calendar` works on its own too. People can type a date as dd/mm/yyyy (a range as dd/mm/yyyy - dd/mm/yyyy) or pick one in the calendar; Escape or a click outside closes it.
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker"
+import { Calendar, type DateRange } from "@/components/ui/calendar"
+
+<DatePicker label="Departure date" onChange={(date) => console.log(date)} />
+<DatePicker mode="range" label="Charter period" numberOfMonths={2} helperText="Vessel time (UTC+1)" />
+<DatePicker label="Inspection" size="sm" status="warning" helperText="Falls on a public holiday" />
+
+const [range, setRange] = useState<DateRange>()
+<Calendar mode="range" selected={range} onSelect={setRange} />
+```
+
+**DatePicker**
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `mode` | `single` · `range` | `single` | Basic calendar / … with date range |
+| `value` · `defaultValue` · `onChange` | `Date` (single) or `{ from, to }` (range); `value={null}` for an empty controlled field | none | `Variants` = Inactive / Active |
+| `size` | `md` (36px) · `sm` (32px) | `md` | `Size` |
+| `status` | `default` · `warning` · `error` | `default` | `State` = Default / Warning / Error |
+| `disabled` | boolean | `false` | `State=Disabled` |
+| `label` · `topRightLabel` | text | none | `Top left label` · `Top right label` |
+| `helperText` | text, gets a warning or error icon when `status` is set | none | `Bottom left label` |
+| `bottomRightLabel` | text | none | `Bottom right label` |
+| `numberOfMonths` · `showButtons` · `disabledDays` | passed on to the Calendar | `1` · `true` · none | see Calendar |
+
+A typed date that can't be read shows the error state with "Enter a date as dd/mm/yyyy". The browser handles the focus states (`Focus`, `Warning_Focus`, `Error_Focus`).
+
+**Calendar**
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `mode` | `single` · `range` | `single` | `Variants` = Basic calendar / Basic calendar with date range |
+| `selected` · `onSelect` | `Date` or `{ from, to }`; controlled when `onSelect` is passed | none | selected day / range |
+| `numberOfMonths` | `1` · `2` | `1` | `Variants` = Wide calendar / Wide calendar date range |
+| `showButtons` | boolean | `true` | `Buttons` (Clear, Today) |
+| `defaultView` | `days` · `years` | `days` | `Variants=year picker` (also opens from the month name) |
+| `fromYear` · `toYear` | years shown in the year picker | 100 years back · 20 ahead | none |
+| `defaultMonth` · `disabledDays` · `today` | first month shown · days that can't be picked · the date Today uses | none | none |
+
+Day cells use the Button hover and pressed states. Keyboard: arrow keys move a day or a week, Page Up / Page Down a month, Home / End to the start or end of the week. The year list scrolls, with the Figma Scrollbar's colours.
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
-2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--accent`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx` and `src/components/ui/radio.tsx` as is. The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
+2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx` and `date-picker.tsx` as is (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
 
 ## Notes
 
 - **Theme:** only a light theme exists so far. The token names don't depend on the theme, so adding a dark mode later won't require changes to the components.
 - **Opacity values:** Figma stores opacity as percentages (`50`) and CSS needs fractions (`0.5`). `tokens.css` already uses the CSS form.
+- **`secondary` is a colour, not a surface:** in COAST `--secondary` is the blue used for picked dates (`#006DB4`), not shadcn's light grey surface, and `--accent-foreground` is near-black (`#16100F`). Both come from Figma.
 - **`red-700` override:** `--color-red-700` is the brand red (`#DB0000`) and replaces Tailwind's default `red-700`.
 - **Naming differs from stock shadcn:** this Button uses `variant` + `tone` instead of shadcn's `default` / `outline` / `ghost` variants. Other shadcn components that call `buttonVariants({ variant: "outline" })` or `"ghost"` (for example Alert Dialog, Calendar, Pagination) need to be changed to `secondary` / `tertiary` when you add them.
