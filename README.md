@@ -43,6 +43,10 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/badge.tsx` | The Badge component |
 | `src/components/ui/dot-badge.tsx` | The DotBadge component |
 | `src/components/ui/tasklist.tsx` | The TasklistWidget and TaskCard components |
+| `src/components/ui/top-navbar.tsx` | The TopNavbar component |
+| `src/components/ui/menu-item.tsx` | The MenuItem component (the navbar's items) |
+| `src/components/ui/avatar.tsx` | The Avatar and StatusIndicator components |
+| `src/components/ui/svitzer-logo.tsx` | The Svitzer logo as a component |
 | `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -349,11 +353,54 @@ const tasks: Task[] = [
 
 `TaskCard` is exported too, for a task on its own: `<TaskCard task={task} showDetails onClick={…} />`. The list's scrollbar is a styled native one with the Figma Scrollbar's colours.
 
+### Top Navbar
+
+Coded from the Figma component **Top Navbar** (Theme = Dark): a 60px navy bar with the Svitzer logo on the left, then the menu items and the user's avatar on the right. It's built from `SvitzerLogo`, `MenuItem` and `Avatar`. It narrows with the space it gets (container queries, so it works in a side panel too): the gaps tighten, then the labels hide and only the icons stay (with their names for screen readers), and below 560px the items move into a menu behind a button.
+
+```tsx
+import { CalendarX, UsersRound } from "lucide-react"
+import { Avatar } from "@/components/ui/avatar"
+import { TopNavbar } from "@/components/ui/top-navbar"
+
+<TopNavbar
+  items={[
+    { id: "absence", label: "Absence Management", icon: <CalendarX strokeWidth={1.5} /> },
+    { id: "crew", label: "Crew", icon: <UsersRound strokeWidth={1.5} />, href: "/crew" },
+  ]}
+  value={section}
+  onValueChange={setSection}
+  account={<Avatar variant="navbar" alt="Viktor Berg" />}
+/>
+```
+
+| Prop | Values | Default | Figma |
+|---|---|---|---|
+| `items` | `{ id, label, icon?, href? }[]`; with `href` an item is a link | required | the Menu Items in the Row |
+| `value` · `defaultValue` · `onValueChange` | the selected item's id | none | Menu Item `State` = Selected |
+| `logo` · `logoHref` · `onLogoClick` | a node, a URL, a click handler | `<SvitzerLogo />`, `/` | Svitzer Logo |
+| `account` | any node, e.g. an Avatar or your account menu | none | the Avatar on the right |
+| `menuLabel` | name of the menu button on narrow screens | `Menu` | none |
+
+**MenuItem** (Figma **Menu Item**): 36px, 22px icon, SM/Medium. `<MenuItem icon={<CalendarDays />} selected>Roster</MenuItem>`. Props: `icon`, `selected` (sets `aria-current="page"`), `surface` = `light` (dark text, the Figma default) or `dark` (white text, as in the navbar), and `href` to make it a link. Hover is real (`opacity/secondary/20`); Selected is `secondary` with white text.
+
+**Avatar** (Figma **Avatar** and **Modifier / Indicator**):
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `shape` | `circle` · `rounded` | `circle` | `Shape` |
+| `src` · `initials` | a photo URL, or up to two letters; with neither, the user icon | icon | `Type` = Image / Placeholder Initials / Placeholder Icon |
+| `alt` | the person's name (the status is added to it) | none | none |
+| `ring` | boolean | `false` | `Ring` |
+| `status` | `online` · `away` · `busy` · `offline` | none | `Indicator` + Modifier / Indicator `Type` |
+| `variant` | `default` (32px) · `navbar` (34px, dark fill, white ring) | `default` | the Avatar in the Top Navbar |
+
+`StatusIndicator` is exported too, for a status dot on its own: `<StatusIndicator status="busy" />`. `SvitzerLogo` takes the text colour, so it's navy on light screens and white in the navbar.
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
 2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx`, `badge.tsx`, `dot-badge.tsx` and `tasklist.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`; the tasklist needs tabs, input, combobox, button and dot-badge) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), the Combobox `--dropdown-shadow` and the Tasklist `--panel-shadow`, from this repo's `src/index.css`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx`, `badge.tsx`, `dot-badge.tsx`, `tasklist.tsx`, `avatar.tsx`, `menu-item.tsx`, `svitzer-logo.tsx` and `top-navbar.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`; the tasklist needs tabs, input, combobox, button and dot-badge; the top navbar needs menu-item and svitzer-logo, and usually avatar) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), the Combobox `--dropdown-shadow` and the Tasklist `--panel-shadow`, from this repo's `src/index.css`.
 
 ## Notes
 
