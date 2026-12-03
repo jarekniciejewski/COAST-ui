@@ -19,6 +19,11 @@
       var(--shadow-md-2-spread-radius) var(--shadow-md-color),
     var(--shadow-md-1-offset-x) var(--shadow-md-1-offset-y) var(--shadow-md-1-blur-radius)
       var(--shadow-md-1-spread-radius) var(--shadow-md-color);
+  --panel-shadow:
+    var(--shadow-xl-2-offset-x) var(--shadow-xl-2-offset-y) var(--shadow-xl-2-blur-radius)
+      var(--shadow-xl-2-spread-radius) var(--shadow-xl-color),
+    var(--shadow-xl-1-offset-x) var(--shadow-xl-1-offset-y) var(--shadow-xl-1-blur-radius)
+      var(--shadow-xl-1-spread-radius) var(--shadow-xl-color);
   --focus-shadow-sm:
     var(--shadow-sm-1-offset-x) var(--shadow-sm-1-offset-y) var(--shadow-sm-1-blur-radius)
       var(--shadow-sm-1-spread-radius) var(--shadow-accent),

@@ -8,6 +8,7 @@ import { DatePickerShowcase } from "@/showcase/DatePickerShowcase"
 import { InputShowcase } from "@/showcase/InputShowcase"
 import { RadioShowcase } from "@/showcase/RadioShowcase"
 import { TabsShowcase } from "@/showcase/TabsShowcase"
+import { TasklistShowcase } from "@/showcase/TasklistShowcase"
 
 type Page = { id: string; name: string; Showcase: ComponentType }
 
@@ -21,6 +22,7 @@ const PAGES: readonly Page[] = [
   { id: "tabs", name: "Tabs", Showcase: TabsShowcase },
   { id: "combobox", name: "Combobox", Showcase: ComboboxShowcase },
   { id: "badge", name: "Badge", Showcase: BadgeShowcase },
+  { id: "tasklist", name: "Tasklist", Showcase: TasklistShowcase },
 ]
 
 /*

@@ -41,6 +41,8 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/tabs.tsx` | The Tabs, TabsList, TabsTrigger and TabsContent components |
 | `src/components/ui/combobox.tsx` | The Combobox component (select with search, one or several values) |
 | `src/components/ui/badge.tsx` | The Badge component |
+| `src/components/ui/dot-badge.tsx` | The DotBadge component |
+| `src/components/ui/tasklist.tsx` | The TasklistWidget and TaskCard components |
 | `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -300,11 +302,58 @@ import { Star } from "lucide-react"
 | `onRemove` | function; shows the x button | none | `Closable` |
 | `removeLabel` | screen-reader name of the x button | "Remove" + the label | none |
 
+### Dot badge
+
+Coded from the Figma component **Dot Badge**: an 8px dot in the style colour, with an optional label (XS/Medium, `muted-foreground`). On its own it marks something new, e.g. on an icon button; give that button a name that says so, since the dot is hidden from screen readers.
+
+```tsx
+import { DotBadge } from "@/components/ui/dot-badge"
+
+<DotBadge variant="success">Available</DotBadge>
+<DotBadge variant="destructive" />
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `variant` | `primary` · `secondary` · `info` · `success` · `warning` · `destructive` | `primary` | `Style` |
+| children | label text, or nothing for a dot on its own | none | `label` |
+
+### Tasklist
+
+Coded from the Figma components **Tasklist Widget update** (the panel) and **Tasklist_box _update** (one task). The panel docks on the right of a full-height row and collapses to its bell tab. It's built from the COAST `Tabs` (Filters / View all), `Input` (search), `Combobox` (Operations, Types), `Button` (Clear all filters) and `DotBadge` (new tasks on the bell), and filters the tasks itself.
+
+```tsx
+import { TasklistWidget, type Task } from "@/components/ui/tasklist"
+
+const tasks: Task[] = [
+  { id: "1", title: "Sick leave · Lars Jensen", kind: "absence", subtype: "Sick leave", status: "Awaiting approval", operation: "Rotterdam" },
+  { id: "2", title: "Cover for Svitzer Mars", kind: "replacement", subtype: "Shift cover", operation: "Rotterdam" },
+]
+
+<div className="flex h-screen">
+  <main className="flex-1">…</main>
+  <TasklistWidget tasks={tasks} newCount={3} onTaskSelect={(t) => openTask(t.id)} onViewAll={() => navigate("/tasks")} />
+</div>
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `tasks` | `{ id, title, kind, subtype, status?, operation? }[]`; `kind` is `absence` · `replacement` · `extra-data` | required | Tasklist_box `Type` |
+| `open` · `defaultOpen` · `onOpenChange` | boolean | open | `State` = Expanded / collapsed |
+| `title` | text; the number of tasks shown is added after it | `My tasks` | "My tasks (154)" |
+| `onTaskSelect` | called with the picked task | none | none |
+| `onViewAll` | called by the "View all" tab | none | the View all tab |
+| `newCount` | number; the bell gets a red dot when above 0 | `0` | Dot Badge on the bell |
+| `showDetails` | show the type icon and status on every card | `false` | the hidden icon and Status |
+| `operations` | choices for the Operations filter | the operations in `tasks` | none |
+
+`TaskCard` is exported too, for a task on its own: `<TaskCard task={task} showDetails onClick={…} />`. The list's scrollbar is a styled native one with the Figma Scrollbar's colours.
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
 2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx` and `badge.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), and the Combobox `--dropdown-shadow`, from this repo's `src/index.css`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx`, `badge.tsx`, `dot-badge.tsx` and `tasklist.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`; the tasklist needs tabs, input, combobox, button and dot-badge) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), the Combobox `--dropdown-shadow` and the Tasklist `--panel-shadow`, from this repo's `src/index.css`.
 
 ## Notes
 
