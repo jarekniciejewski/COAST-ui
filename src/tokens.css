@@ -1,6 +1,6 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" (95) and "Theme" (94) variable collections, as of 03.12.2026 (afternoon).
+ * Source: the "Primitives" (99) and "Theme" (95) variable collections, as of 03.12.2026 (afternoon).
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
@@ -54,6 +54,7 @@
   --color-ink-700: #39424c;
   --color-ink-950: #0a1a2a;
 
+  --color-sand-100: #e0dbd8;
   --color-sand-200: #d3ceca;
   --color-sand-300: #c4bbba;
 
@@ -94,7 +95,10 @@
   --space-10: 10px;
   --space-12: 12px;
   --space-16: 16px;
+  --space-20: 20px;
   --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
 
   --radius-0: 0px;
   --radius-2: 2px;
@@ -195,6 +199,9 @@
   --muted-foreground: var(--color-ink-700);
   --shadow-xs: var(--color-black-a5);
 
+  /* Avatar */
+  --avatar-bg: var(--color-sand-100);
+
   /* Checkbox */
   --checkbox-primary-foreground: var(--color-cream-50);
   --checkbox-muted-foreground: var(--color-ink-700);
@@ -294,6 +301,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-warning-ring: var(--warning-ring);
   --color-info: var(--info);
+  --color-avatar-bg: var(--avatar-bg);
 
   /* The design uses a 2px radius for fields and buttons, so rounded-sm/md/lg are the same */
   --radius-sm: var(--radius);

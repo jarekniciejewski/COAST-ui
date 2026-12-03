@@ -107,7 +107,7 @@ function Badge({
         </span>
       )}
       {avatar && (
-        <span aria-hidden="true" className="grid size-3 shrink-0 place-items-center overflow-hidden rounded-full bg-muted text-[7px] font-semibold">
+        <span aria-hidden="true" className="grid size-3 shrink-0 place-items-center overflow-hidden rounded-full bg-avatar-bg text-[7px] font-semibold">
           {avatar}
         </span>
       )}

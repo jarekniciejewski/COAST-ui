@@ -9,6 +9,7 @@ import { InputShowcase } from "@/showcase/InputShowcase"
 import { RadioShowcase } from "@/showcase/RadioShowcase"
 import { TabsShowcase } from "@/showcase/TabsShowcase"
 import { TasklistShowcase } from "@/showcase/TasklistShowcase"
+import { TopNavbarShowcase } from "@/showcase/TopNavbarShowcase"
 
 type Page = { id: string; name: string; Showcase: ComponentType }
 
@@ -23,6 +24,7 @@ const PAGES: readonly Page[] = [
   { id: "combobox", name: "Combobox", Showcase: ComboboxShowcase },
   { id: "badge", name: "Badge", Showcase: BadgeShowcase },
   { id: "tasklist", name: "Tasklist", Showcase: TasklistShowcase },
+  { id: "top-navbar", name: "Top Navbar", Showcase: TopNavbarShowcase },
 ]
 
 /*
