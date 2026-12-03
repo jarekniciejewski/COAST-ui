@@ -5,6 +5,7 @@ import { CheckboxShowcase } from "@/showcase/CheckboxShowcase"
 import { DatePickerShowcase } from "@/showcase/DatePickerShowcase"
 import { InputShowcase } from "@/showcase/InputShowcase"
 import { RadioShowcase } from "@/showcase/RadioShowcase"
+import { TabsShowcase } from "@/showcase/TabsShowcase"
 
 type Page = { id: string; name: string; Showcase: ComponentType }
 
@@ -15,6 +16,7 @@ const PAGES: readonly Page[] = [
   { id: "checkbox", name: "Checkbox", Showcase: CheckboxShowcase },
   { id: "radio", name: "Radio", Showcase: RadioShowcase },
   { id: "date-picker", name: "Date picker", Showcase: DatePickerShowcase },
+  { id: "tabs", name: "Tabs", Showcase: TabsShowcase },
 ]
 
 /*
