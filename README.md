@@ -39,6 +39,7 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/calendar.tsx` | The Calendar component, plus `formatDate` and `parseDate` |
 | `src/components/ui/date-picker.tsx` | The DatePicker component (date field + Calendar) |
 | `src/components/ui/tabs.tsx` | The Tabs, TabsList, TabsTrigger and TabsContent components |
+| `src/components/ui/combobox.tsx` | The Combobox component (select with search, one or several values) |
 | `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -242,11 +243,45 @@ import { TriangleAlert } from "lucide-react"
 
 The browser handles the hover and focus states (`State` = Hover, Focus). Lifted tabs draw the Figma `.Tab / Corner` curves under the selected, hovered or focused tab.
 
+### Combobox
+
+Coded from the Figma components **Switzer_combobox** (the field) and **Svitzer_combobox_open** (the open list). A select with a search box: click it or press the down arrow, type to filter, and pick with Enter. With `multiple`, picked values show as removable badges and Backspace in an empty search removes the last one. The search box is the COAST `Input`.
+
+```tsx
+import { Combobox } from "@/components/ui/combobox"
+
+const operations = [
+  { value: "rotterdam", label: "Rotterdam", description: "Netherlands · 11 tugs" },
+  { value: "antwerp", label: "Antwerp", description: "Belgium · 7 tugs" },
+]
+
+<Combobox label="Operation" options={operations} placeholder="Select operation" onValueChange={(v) => console.log(v)} />
+<Combobox multiple label="Vessel types" options={types} defaultValue={["harbour"]} size="sm" />
+<Combobox label="Operation" options={operations} status="warning" helperText="This operation has no open shifts" />
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `options` | `{ value, label, description?, disabled? }[]` | required | the option list (`description` = the hidden option sub-label) |
+| `multiple` | boolean | `false` | `Show Badges` (badge1–4) |
+| `value` · `defaultValue` · `onValueChange` | a value (or `null` when controlled and empty), or a list with `multiple` | none | `Variants` = Inactive / Active |
+| `size` | `md` (36px) · `sm` (32px) | `md` | `Size` |
+| `status` | `default` · `warning` · `error` | `default` | `State` = default / warning / error |
+| `disabled` | boolean | `false` | `State=disabled` |
+| `label` · `topRightLabel` | text | none | `Label` · `Top right label` |
+| `helperText` | text, gets a warning or error icon when `status` is set | none | `Bottom Left label` + `Bottom left icon` |
+| `bottomRightLabel` | text | none | `Bottom right label` |
+| `placeholder` · `searchPlaceholder` · `emptyText` | text | `Select` · `Search` · `No matches` | `{text}` · the search box placeholder |
+| `clearable` | boolean | `true` | the "Clear selection" row |
+| `leftIcon` | any 16px icon | none | `Left-icon` |
+
+The browser handles the hover and focus states (`hover`, `focus`, `warning_hover`, `error_focus`, …); the focus ring also shows while the list is open.
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
-2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx` and `tabs.tsx` as is (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
+2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx` and `combobox.tsx` as is (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), and the Combobox `--dropdown-shadow`, from this repo's `src/index.css`.
 
 ## Notes
 

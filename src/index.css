@@ -9,13 +9,16 @@
  * Once they're designed in Figma, move them into tokens.css.
  */
 :root {
-  --popover: var(--background);
-  --popover-foreground: var(--foreground);
   --secondary-foreground: var(--primary-foreground);
 
   /* Composed shadows, built only from the Figma shadow tokens */
   --checkbox-shadow: var(--shadow-xs-offset-x) var(--shadow-xs-offset-y) var(--shadow-xs-blur-radius)
     var(--shadow-xs-spread-radius) var(--checkbox-shadow-xs);
+  --dropdown-shadow:
+    var(--shadow-md-2-offset-x) var(--shadow-md-2-offset-y) var(--shadow-md-2-blur-radius)
+      var(--shadow-md-2-spread-radius) var(--shadow-md-color),
+    var(--shadow-md-1-offset-x) var(--shadow-md-1-offset-y) var(--shadow-md-1-blur-radius)
+      var(--shadow-md-1-spread-radius) var(--shadow-md-color);
   --focus-shadow-sm:
     var(--shadow-sm-1-offset-x) var(--shadow-sm-1-offset-y) var(--shadow-sm-1-blur-radius)
       var(--shadow-sm-1-spread-radius) var(--shadow-accent),
@@ -24,8 +27,6 @@
 }
 
 @theme inline {
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-secondary-foreground: var(--secondary-foreground);
 }
 

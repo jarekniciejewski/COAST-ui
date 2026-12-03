@@ -1,6 +1,6 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" (94) and "Theme" (88) variable collections, as of 03.12.2026 (afternoon).
+ * Source: the "Primitives" (95) and "Theme" (93) variable collections, as of 03.12.2026 (afternoon).
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
@@ -32,6 +32,7 @@
   --color-blue-600: #006db4;
 
   --color-gray-600-a20: #47485733;
+  --color-gray-700-a80: #3f404dcc;
   --color-neutral-900: #1a1414;
   --color-neutral-950: #16100f;
 
@@ -142,6 +143,10 @@
   --card-foreground: var(--color-navy-900);
   --sidebar-foreground: var(--color-neutral-900);
 
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-navy-900);
+  --body-content: var(--color-gray-700-a80);
+
   --primary: var(--color-navy-900);
   --primary-foreground: var(--color-white);
 
@@ -183,6 +188,7 @@
   --field-foreground: var(--color-ink-950);
   --input: var(--color-sand-300);
   --input-bg: var(--color-white);
+  --input-bg-disable: var(--color-ink-50);
   --muted: var(--color-ink-50);
   --muted-foreground: var(--color-ink-700);
   --shadow-xs: var(--color-black-a5);
@@ -209,6 +215,7 @@
   /* Shadows: color */
   --shadow-accent: var(--color-shadow-accent);
   --shadow-sm-color: var(--color-shadow-xs-color);
+  --shadow-md-color: var(--color-shadow-xs-color);
   --shadow-xl-color: var(--color-black-a10);
 
   /* Shadows: geometry (Figma "shadow/xs", "shadow/sm/1|2", "shadow/md/1|2", "shadow/xl/1|2") */
@@ -255,6 +262,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-input-bg: var(--input-bg);
+  --color-input-bg-disable: var(--input-bg-disable);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-body-content: var(--body-content);
   --color-field-foreground: var(--field-foreground);
   --color-input: var(--input);
   --color-muted: var(--muted);

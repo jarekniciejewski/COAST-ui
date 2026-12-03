@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from "react"
 
 import { ButtonShowcase } from "@/showcase/ButtonShowcase"
 import { CheckboxShowcase } from "@/showcase/CheckboxShowcase"
+import { ComboboxShowcase } from "@/showcase/ComboboxShowcase"
 import { DatePickerShowcase } from "@/showcase/DatePickerShowcase"
 import { InputShowcase } from "@/showcase/InputShowcase"
 import { RadioShowcase } from "@/showcase/RadioShowcase"
@@ -17,6 +18,7 @@ const PAGES: readonly Page[] = [
   { id: "radio", name: "Radio", Showcase: RadioShowcase },
   { id: "date-picker", name: "Date picker", Showcase: DatePickerShowcase },
   { id: "tabs", name: "Tabs", Showcase: TabsShowcase },
+  { id: "combobox", name: "Combobox", Showcase: ComboboxShowcase },
 ]
 
 /*
