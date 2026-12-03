@@ -1,5 +1,6 @@
 import { ButtonShowcase } from "@/showcase/ButtonShowcase"
 import { CheckboxShowcase } from "@/showcase/CheckboxShowcase"
+import { DatePickerShowcase } from "@/showcase/DatePickerShowcase"
 import { InputShowcase } from "@/showcase/InputShowcase"
 import { RadioShowcase } from "@/showcase/RadioShowcase"
 
@@ -8,6 +9,7 @@ const COMPONENTS = [
   ["input", "Input"],
   ["checkbox", "Checkbox"],
   ["radio", "Radio"],
+  ["date-picker", "Date picker"],
 ] as const
 
 export default function App() {
@@ -46,6 +48,8 @@ export default function App() {
       <CheckboxShowcase />
       <hr className="border-zinc-200" />
       <RadioShowcase />
+      <hr className="border-zinc-200" />
+      <DatePickerShowcase />
       <hr className="border-zinc-200" />
 
       <section className="flex flex-col gap-4" aria-labelledby="run-locally">

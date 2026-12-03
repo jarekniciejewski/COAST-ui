@@ -1,6 +1,6 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" (69) and "Theme" (63) variable collections, as of 28.11.2026.
+ * Source: the "Primitives" (81) and "Theme" (69) variable collections, as of 03.12.2026.
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
@@ -20,12 +20,18 @@
   --color-zinc-100: #f4f4f5;
   --color-zinc-100-a10: #f4f4f51a;
   --color-zinc-100-a20: #f4f4f533;
+  --color-zinc-100-a40: #f4f4f566;
   --color-zinc-400: #a1a1aa;
   --color-zinc-400-a50: #a1a1aa80;
 
   --color-navy-600: #0f68a2;
   --color-navy-900: #002a51;
   --color-sky-600: #0284c7;
+  --color-sky-600-a20: #0284c733;
+  --color-blue-600: #006db4;
+
+  --color-gray-600-a20: #47485733;
+  --color-neutral-950: #16100f;
 
   --color-green-600: #16a34a;
   --color-green-600-a60: #16a34a99;
@@ -42,6 +48,7 @@
   --color-ink-700: #39424c;
   --color-ink-950: #0a1a2a;
 
+  --color-sand-200: #d3ceca;
   --color-sand-300: #c4bbba;
 
   --color-cream-50: #faf9f1;
@@ -73,16 +80,20 @@
   --opacity-100: 1;
 
   --space-0: 0px;
+  --space-2: 2px;
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
   --space-10: 10px;
   --space-12: 12px;
+  --space-16: 16px;
   --space-24: 24px;
 
+  --radius-0: 0px;
   --radius-2: 2px;
   --radius-4: 4px;
   --radius-12: 12px;
+  --radius-full: 9999px;
   --border-width-1: 1px;
   --ring-width-3: 3px;
 
@@ -92,6 +103,8 @@
   --font-weight-bold: 700; /* Figma: "Bold" */
   --font-weight-regular-numeric: 400;
   --font-weight-medium-numeric: 500;
+  --font-weight-semi-bold-numeric: 600;
+  --font-weight-bold-numeric: 700;
   --font-size-12: 0.75rem; /* 12px */
   --font-size-14: 0.875rem; /* 14px */
   --line-height-16: 1rem; /* 16px */
@@ -114,12 +127,20 @@
   --primary: var(--color-navy-900);
   --primary-foreground: var(--color-white);
 
+  --secondary: var(--color-blue-600);
+
   --accent: var(--color-zinc-100-a20);
   --accent-subtle: var(--color-zinc-100-a10);
+  --accent-foreground: var(--color-neutral-950);
+
+  --opacity-primary-20: var(--color-sky-600-a20);
   --opacity-secondary-10: var(--color-zinc-100-a10);
+  --opacity-secondary-40: var(--color-zinc-100-a40);
+  --opacity-neutral-20: var(--color-gray-600-a20);
 
   --border: var(--color-navy-900);
   --border-hover: var(--color-navy-600);
+  --border-muted: var(--color-sand-200);
 
   --ring: var(--color-navy-600);
   --ring-shadow: var(--color-zinc-400-a50);
@@ -203,10 +224,13 @@
   --color-shadow-xs: var(--shadow-xs);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-accent-subtle: var(--accent-subtle);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-border-hover: var(--border-hover);
+  --color-border-muted: var(--border-muted);
   --color-ring: var(--ring);
   --color-ring-shadow: var(--ring-shadow);
   --color-destructive: var(--destructive);
