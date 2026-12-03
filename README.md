@@ -38,6 +38,7 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/icon-button.tsx` | The IconButton component (icon-only Button) |
 | `src/components/ui/calendar.tsx` | The Calendar component, plus `formatDate` and `parseDate` |
 | `src/components/ui/date-picker.tsx` | The DatePicker component (date field + Calendar) |
+| `src/components/ui/tabs.tsx` | The Tabs, TabsList, TabsTrigger and TabsContent components |
 | `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -209,11 +210,43 @@ A typed date that can't be read shows the error state with "Enter a date as dd/m
 
 Day cells use the Button hover and pressed states. Keyboard: arrow keys move a day or a week, Page Up / Page Down a month, Home / End to the start or end of the week. The year list scrolls, with the Figma Scrollbar's colours.
 
+### Tabs
+
+Coded from the Figma components **Svitzer Tabs** and **Svitzer Tabs / Tab item**. Same API shape as shadcn/ui Tabs, without the Radix dependency: `Tabs` holds the selected value, `TabsList` the row of `TabsTrigger`s, and each `TabsContent` shows when its tab is selected. Arrow keys, Home and End move between tabs.
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TriangleAlert } from "lucide-react"
+
+<Tabs defaultValue="all" variant="lifted">
+  <TabsList aria-label="Crew list">
+    <TabsTrigger value="all">All</TabsTrigger>
+    <TabsTrigger value="crew">Crew</TabsTrigger>
+    <TabsTrigger value="leave" tone="warning" icon={<TriangleAlert />}>Leave</TabsTrigger>
+  </TabsList>
+  <TabsContent value="all">…</TabsContent>
+  <TabsContent value="crew">…</TabsContent>
+  <TabsContent value="leave">…</TabsContent>
+</Tabs>
+```
+
+| Prop | On | Values | Default | Figma property |
+|---|---|---|---|---|
+| `variant` | `Tabs` | `boxed` · `bordered` · `lifted` | `lifted` | Svitzer Tabs `Property 1` |
+| `size` | `Tabs` | `sm` (28px) · `md` (30px) · `lg` (32px) | `md` | Tab item `size` |
+| `value` · `defaultValue` · `onValueChange` | `Tabs` | the selected tab's `value`; controlled with `value` | none | `State=Active` |
+| `value` | `TabsTrigger`, `TabsContent` | any string, matching between the two | required | none |
+| `tone` | `TabsTrigger` | `default` · `warning` · `error` | `default` | `State` = warning … / error … |
+| `icon` | `TabsTrigger` | any icon, sized by the tab | none | `Has Icon` + icon swap |
+| `disabled` | `TabsTrigger` | boolean | `false` | `State=disabled` |
+
+The browser handles the hover and focus states (`State` = Hover, Focus). Lifted tabs draw the Figma `.Tab / Corner` curves under the selected, hovered or focused tab.
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
-2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx` and `date-picker.tsx` as is (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
+2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx` and `tabs.tsx` as is (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`) from this repo's `src/index.css`.
 
 ## Notes
 
