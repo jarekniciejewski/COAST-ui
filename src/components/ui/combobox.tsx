@@ -12,7 +12,7 @@
  *   Top (Label, Top right label)                         → label, topRightLabel
  *   Bottom (Bottom left label + icon, Bottom right label) → helperText, bottomRightLabel
  *   Svitzer_combobox_open: search box, option list, "Clear selection" row
- *   Show Badges (badge1–4)                               → multiple (picked values shown as badges)
+ *   Show Badges (badge1–4)                               → multiple (picked values shown as removable Badges)
  *   Option sub-label ("Recent Posts", hidden by default)  → option.description
  *
  * Keyboard: Arrow keys, Enter or Space open it; type to filter; Arrow keys move; Enter picks;
@@ -20,8 +20,9 @@
  */
 import * as React from "react"
 import { cva } from "class-variance-authority"
-import { Check, ChevronsUpDown, OctagonAlert, Search, TriangleAlert, X } from "lucide-react"
+import { Check, ChevronsUpDown, OctagonAlert, Search, TriangleAlert } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
@@ -200,6 +201,8 @@ function Combobox(props: ComboboxProps) {
   }
 
   function onTriggerKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    // Keys pressed on a badge's remove button belong to that button
+    if (e.target !== e.currentTarget) return
     if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
       e.preventDefault()
       openList()
@@ -261,23 +264,9 @@ function Combobox(props: ComboboxProps) {
           {multiple && hasValue ? (
             <span className="flex min-w-0 flex-1 flex-wrap gap-1">
               {selected.map((v) => (
-                <span
-                  key={v}
-                  className="inline-flex h-5 items-center gap-1 rounded-md border border-border-muted bg-background px-1.5 text-xs leading-4 font-medium text-field-foreground"
-                >
+                <Badge key={v} size="sm" removeLabel={`Remove ${labelOf(v)}`} onRemove={() => commit(selected.filter((x) => x !== v))}>
                   {labelOf(v)}
-                  <span
-                    role="presentation"
-                    title={`Remove ${labelOf(v)}`}
-                    className="grid cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-muted hover:text-field-foreground"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      commit(selected.filter((x) => x !== v))
-                    }}
-                  >
-                    <X className="size-3" strokeWidth={1.5} />
-                  </span>
-                </span>
+                </Badge>
               ))}
             </span>
           ) : (

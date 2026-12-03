@@ -40,6 +40,7 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/date-picker.tsx` | The DatePicker component (date field + Calendar) |
 | `src/components/ui/tabs.tsx` | The Tabs, TabsList, TabsTrigger and TabsContent components |
 | `src/components/ui/combobox.tsx` | The Combobox component (select with search, one or several values) |
+| `src/components/ui/badge.tsx` | The Badge component |
 | `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -245,7 +246,7 @@ The browser handles the hover and focus states (`State` = Hover, Focus). Lifted 
 
 ### Combobox
 
-Coded from the Figma components **Switzer_combobox** (the field) and **Svitzer_combobox_open** (the open list). A select with a search box: click it or press the down arrow, type to filter, and pick with Enter. With `multiple`, picked values show as removable badges and Backspace in an empty search removes the last one. The search box is the COAST `Input`.
+Coded from the Figma components **Switzer_combobox** (the field) and **Svitzer_combobox_open** (the open list). A select with a search box: click it or press the down arrow, type to filter, and pick with Enter. With `multiple`, picked values show as removable `Badge`s and Backspace in an empty search removes the last one. The search box is the COAST `Input`.
 
 ```tsx
 import { Combobox } from "@/components/ui/combobox"
@@ -277,11 +278,33 @@ const operations = [
 
 The browser handles the hover and focus states (`hover`, `focus`, `warning_hover`, `error_focus`, …); the focus ring also shows while the list is open.
 
+### Badge
+
+Coded from the Figma component **Svitzer Badge**. A short label for a status or a picked value. The label stays dark in every style; the outline and the icons take the style colour. A badge with `onRemove` gets the x button and reacts to hover and focus (Figma `Status` = Hover / Focus).
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+import { Star } from "lucide-react"
+
+<Badge>Rotterdam</Badge>
+<Badge variant="warning" icon={<Star />}>Expiring</Badge>
+<Badge size="sm" onRemove={() => removeFilter("night-watch")}>Night watch</Badge>
+```
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `variant` | `primary` · `warning` · `destructive` · `canceled` · `success` | `primary` | `Style` |
+| `size` | `sm` (20px) · `md` (22px) · `lg` (26px) | `md` | `Size` |
+| `icon` | any icon, sized 8 / 10 / 12px by the badge | none | `Left Icon` + icon swap |
+| `avatar` | an `<img>` or initials, shown as a 12px circle | none | `Avatar` |
+| `onRemove` | function; shows the x button | none | `Closable` |
+| `removeLabel` | screen-reader name of the x button | "Remove" + the label | none |
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
 2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx` and `combobox.tsx` as is (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), and the Combobox `--dropdown-shadow`, from this repo's `src/index.css`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx` and `badge.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), and the Combobox `--dropdown-shadow`, from this repo's `src/index.css`.
 
 ## Notes
 
