@@ -2,7 +2,7 @@
 
 Design system components for COAST, built with [shadcn/ui](https://ui.shadcn.com), React and Tailwind CSS v4. They're coded from the Figma file **COAST**.
 
-**Live demo:** https://jarekniciejewski.github.io/COAST-ui/
+**Live demo:** https://jarekniciejewski.github.io/COAST-ui/ (one page per component, e.g. [Date picker](https://jarekniciejewski.github.io/COAST-ui/#/date-picker))
 
 The design tokens and the code use the same names. A designer working in Figma and a developer working in code see identical values (`--primary`, `--ring`, `--success`, …).
 
@@ -38,7 +38,7 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/icon-button.tsx` | The IconButton component (icon-only Button) |
 | `src/components/ui/calendar.tsx` | The Calendar component, plus `formatDate` and `parseDate` |
 | `src/components/ui/date-picker.tsx` | The DatePicker component (date field + Calendar) |
-| `src/App.tsx`, `src/showcase/` | The showcase page you see at the live demo, one file per component |
+| `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
 
