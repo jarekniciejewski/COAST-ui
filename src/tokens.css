@@ -1,6 +1,6 @@
 /*
  * tokens.css: design tokens from the Figma file "COAST", for shadcn/ui + Tailwind v4
- * Source: the "Primitives" (99) and "Theme" (95) variable collections, as of 03.12.2026 (afternoon).
+ * Source: the "Primitives" (100) and "Theme" (96) variable collections, as of 03.12.2026 (afternoon).
  *
  * Structure mirrors Figma:
  *   1. @theme static  → Primitives (colors): the raw palette, also gives classes like bg-navy-900
@@ -28,6 +28,7 @@
   --color-navy-600: #0f68a2;
   --color-navy-900: #002a51;
   --color-sky-600: #0284c7;
+  --color-sky-600-a10: #0284c71a;
   --color-sky-600-a20: #0284c733;
   --color-blue-600: #006db4;
 
@@ -160,6 +161,7 @@
   --accent-subtle: var(--color-zinc-100-a10);
   --accent-foreground: var(--color-neutral-950);
 
+  --opacity-primary-10: var(--color-sky-600-a10);
   --opacity-primary-20: var(--color-sky-600-a20);
   --opacity-secondary-10: var(--color-zinc-100-a10);
   --opacity-secondary-20: var(--color-zinc-100-a20);

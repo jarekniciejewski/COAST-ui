@@ -7,6 +7,7 @@ import { ComboboxShowcase } from "@/showcase/ComboboxShowcase"
 import { DatePickerShowcase } from "@/showcase/DatePickerShowcase"
 import { InputShowcase } from "@/showcase/InputShowcase"
 import { RadioShowcase } from "@/showcase/RadioShowcase"
+import { TableShowcase } from "@/showcase/TableShowcase"
 import { TabsShowcase } from "@/showcase/TabsShowcase"
 import { TasklistShowcase } from "@/showcase/TasklistShowcase"
 import { TopNavbarShowcase } from "@/showcase/TopNavbarShowcase"
@@ -25,6 +26,7 @@ const PAGES: readonly Page[] = [
   { id: "badge", name: "Badge", Showcase: BadgeShowcase },
   { id: "tasklist", name: "Tasklist", Showcase: TasklistShowcase },
   { id: "top-navbar", name: "Top Navbar", Showcase: TopNavbarShowcase },
+  { id: "table", name: "Table", Showcase: TableShowcase },
 ]
 
 /*

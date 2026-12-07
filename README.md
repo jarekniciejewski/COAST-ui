@@ -47,6 +47,9 @@ Open the address it prints (usually http://localhost:5173). Edits to the code sh
 | `src/components/ui/menu-item.tsx` | The MenuItem component (the navbar's items) |
 | `src/components/ui/avatar.tsx` | The Avatar and StatusIndicator components |
 | `src/components/ui/svitzer-logo.tsx` | The Svitzer logo as a component |
+| `src/components/ui/table.tsx` | The Table parts: Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCheckboxCell, TableFilterButton, TableCellError |
+| `src/components/ui/data-table.tsx` | The DataTable component (sorting, filters, selection, pagination, edit mode, states) |
+| `src/components/ui/pagination.tsx` | The Pagination component |
 | `src/App.tsx`, `src/showcase/` | The showcase you see at the live demo: `App.tsx` has the header, the component menu and the list of pages; `src/showcase/` has one file per component page |
 | `components.json` | shadcn/ui settings, so `npx shadcn@latest add …` puts new components in the right place |
 | `.github/workflows/deploy.yml` | Builds the project on every push to `main` and publishes it to GitHub Pages |
@@ -396,11 +399,53 @@ import { TopNavbar } from "@/components/ui/top-navbar"
 
 `StatusIndicator` is exported too, for a status dot on its own: `<StatusIndicator status="busy" />`. `SvitzerLogo` takes the text colour, so it's navy on light screens and white in the navbar.
 
+### Table
+
+Coded from the Figma page **table**: the components **Table header cell**, **Table cell**, **Table header row**, **Table row** and **Pagination test**, plus the documented behaviour (toolbar, column filters, sorting, sticky header, selection, edit mode, errors, no results, progress, pagination).
+
+`DataTable` does it all from a list of columns. It sorts, filters and pages the rows you give it; the first sortable column is sorted ascending to start with.
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table"
+
+const columns: DataTableColumn<Crew>[] = [
+  { id: "crew", header: "Crews", value: (r) => r.crew, filter: "search", emphasis: (r) => r.unread },
+  { id: "operation", header: "Operations", value: (r) => r.operation, filter: "select" },
+  { id: "status", header: "Status", value: (r) => r.status, filter: "select",
+    cell: (r) => <Badge size="sm" variant="warning">{r.status}</Badge> },
+]
+
+<DataTable caption="Crews" columns={columns} rows={crews} getRowId={(r) => r.id} selectable editable maxHeight={480} />
+```
+
+| Prop | Values | Default | Figma |
+|---|---|---|---|
+| `columns` | `{ id, header, value, cell?, sortable?, filter?, filterOptions?, emphasis? }[]` | required | header cells and cells |
+| `rows` · `getRowId` · `caption` | your data, a stable id, the table's name for screen readers | required | none |
+| `selectable` · `selected` · `onSelectedChange` | row checkboxes, select-all for the page | off | checkbox in header and cells, Selected state |
+| `defaultSort` · `onSortChange` | `{ column, direction: "ascending" \| "descending" }` | first column, ascending | Sorting_table arrows |
+| `onFiltersChange` | called with `{ [columnId]: text \| values[] }` | none | column filters |
+| `pagination` | `bottom` · `both` · `none` | `bottom` | Table footer; "both" also in the toolbar for long tables |
+| `pageSizeOptions` · `defaultPageSize` · `onPageChange` | numbers | `[10, 20, 50]` | Rows per page |
+| `paginationSize` · `headerSize` | `sm` / `lg` | `sm` / `lg` | Pagination `size`, header cell `Size` L / S |
+| `maxHeight` | px or CSS length; keeps the header in view | none | sticky header |
+| `loading` | shows the progress spinner over the rows | `false` | progress indication |
+| `error` · `onRetry` | `true` or your message; Retry button | `false` | content could not be loaded (table) |
+| `emptyText` | text | "No matching results to display" | no matching results |
+| `onExport` · `editable` · `toolbar` | Export button, Edit table, your own actions | none | toolbar area |
+
+Below 720px of width, Export and Edit table move under a "More actions" button. Long column names are cut with "…" and show in full as a tooltip.
+
+The parts can also be used on their own, shadcn style: `Table`, `TableHeader`, `TableBody`, `TableRow` (`selected`), `TableHead` (`size`, `sort`, `onSort`, `action`), `TableCheckboxCell` (`head`), `TableFilterButton` (`column`, `active`), `TableCell` (`emphasis`) and `TableCellError`.
+
+**Pagination** (Figma **Pagination test**): `<Pagination page={2} pageCount={4} onPageChange={setPage} pageSize={10} onPageSizeChange={setSize} size="sm" />`. Leave out `onPageSizeChange` to hide "Rows per page". Long ranges collapse to `1 … 4 5 6 … 20`.
+
 ## Using the components in another project
 
 1. Set up shadcn/ui there (`npx shadcn@latest init -t vite` for a new Vite project).
 2. Copy `src/tokens.css` into its `src/` folder and add `@import "./tokens.css";` right below `@import "tailwindcss";` in its `index.css`. Then remove from its `:root` block the variables `tokens.css` now defines: `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--muted`, `--muted-foreground`, `--ring`, `--destructive`, `--radius`.
-3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx`, `badge.tsx`, `dot-badge.tsx`, `tasklist.tsx`, `avatar.tsx`, `menu-item.tsx`, `svitzer-logo.tsx` and `top-navbar.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`; the tasklist needs tabs, input, combobox, button and dot-badge; the top navbar needs menu-item and svitzer-logo, and usually avatar) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), the Combobox `--dropdown-shadow` and the Tasklist `--panel-shadow`, from this repo's `src/index.css`.
+3. Run `npx shadcn@latest add button input`, then replace the generated `src/components/ui/button.tsx` and `src/components/ui/input.tsx` with the ones from this repo, and copy `src/components/ui/checkbox.tsx`, `radio.tsx`, `icon-button.tsx`, `calendar.tsx`, `date-picker.tsx`, `tabs.tsx`, `combobox.tsx`, `badge.tsx`, `dot-badge.tsx`, `tasklist.tsx`, `avatar.tsx`, `menu-item.tsx`, `svitzer-logo.tsx`, `top-navbar.tsx`, `table.tsx`, `pagination.tsx` and `data-table.tsx` as is (the combobox needs `badge.tsx` and `input.tsx`; the tasklist needs tabs, input, combobox, button and dot-badge; the top navbar needs menu-item and svitzer-logo, and usually avatar; pagination needs button; the data table needs table, pagination, button, icon-button, checkbox and input) (the date picker needs `button.tsx` and `icon-button.tsx`; it doesn't use `react-day-picker`). The Checkbox and Radio also need the composed shadows (`--checkbox-shadow`, `--focus-shadow-sm`), the Combobox `--dropdown-shadow` and the Tasklist `--panel-shadow`, from this repo's `src/index.css`.
 
 ## Notes
 
