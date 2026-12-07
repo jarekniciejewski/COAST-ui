@@ -98,12 +98,6 @@ export default function App() {
               </a>
             )
           })}
-          <a
-            className="ml-auto text-zinc-500 underline underline-offset-2 hover:text-foreground"
-            href="https://github.com/jarekniciejewski/COAST-ui"
-          >
-            Source on GitHub
-          </a>
         </nav>
       </header>
 
